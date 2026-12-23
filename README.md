@@ -9,3 +9,5 @@ The numbers it starts with are sample data in ETB, just so you can see how it wo
 To run it you need Flutter installed on your computer first. Then go into the project folder and type flutter create . to make the phone folders, then flutter pub get, then flutter run with your phone connected or an emulator open.
 
 The budget maths has its own tests, so I can check the totals, percentages, and savings rate are correct.
+
+A good first check is simple: total spending should be less than total income, so money is left to save.
