@@ -183,7 +183,7 @@ String? validateTransaction({
   required double? amount,
   required String category,
 }) {
-  if (amount == null || amount <= 0) {
+  if (amount == null || !amount.isFinite || amount <= 0) {
     return 'Amount must be a number bigger than 0.';
   }
   if (category.trim().isEmpty) return 'Category is required.';
