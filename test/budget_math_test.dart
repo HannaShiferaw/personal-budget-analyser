@@ -95,6 +95,8 @@ void main() {
     expect(validateTransaction(amount: null, category: 'Food'), isNotNull);
     expect(validateTransaction(amount: 100, category: ' '), isNotNull);
     expect(validateTransaction(amount: 100, category: 'Food'), isNull);
+    expect(validateTransaction(amount: double.nan, category: 'Food'), isNotNull);
+    expect(validateTransaction(amount: double.infinity, category: 'Food'), isNotNull);
   });
 
   test('json round trip keeps the transaction', () {
