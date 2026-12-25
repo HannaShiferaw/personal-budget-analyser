@@ -50,6 +50,24 @@ void main() {
     expect(rent.isOverBudget, isFalse);
   });
 
+  test('category spaces do not split a category or hide its budget', () {
+    final s = monthlySummary(
+      [
+        tx('1', TxType.expense, 1000, ' Food ', 1),
+        tx('2', TxType.expense, 2000, 'Food', 2),
+      ],
+      [const CategoryBudget(category: 'Food', limit: 2500)],
+      2026,
+      12,
+    );
+    expect(s.byCategory.length, 1);
+    final food = s.byCategory.single;
+    expect(food.category, 'Food');
+    expect(food.total, 3000);
+    expect(food.isOverBudget, isTrue);
+    expect(food.overBy, 500);
+  });
+
   test('other months are not counted', () {
     final withNovember = [
       ...sample,
