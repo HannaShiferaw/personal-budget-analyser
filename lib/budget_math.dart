@@ -152,9 +152,10 @@ MonthSummary monthlySummary(
 
   final totals = <String, double>{};
   for (final t in expenses) {
-    totals[t.category] = (totals[t.category] ?? 0) + t.amount;
+    final category = t.category.trim();
+    totals[category] = (totals[category] ?? 0) + t.amount;
   }
-  final limits = {for (final b in budgets) b.category: b.limit};
+  final limits = {for (final b in budgets) b.category.trim(): b.limit};
   final byCategory =
       totals.entries
           .map(
