@@ -116,7 +116,7 @@ List<BudgetTransaction> filterTransactions(
 }) {
   final q = query.trim().toLowerCase();
   return all.where((t) {
-    if (category != null && t.category != category) return false;
+    if (category != null && t.category.trim() != category.trim()) return false;
     if (type != null && t.type != type) return false;
     if (year != null && month != null && !isInMonth(t.date, year, month)) {
       return false;
