@@ -97,6 +97,13 @@ void main() {
   test('search and filter', () {
     expect(filterTransactions(sample, query: 'market').length, 1);
     expect(filterTransactions(sample, category: 'Food').length, 2);
+    expect(filterTransactions(sample, category: ' Food ').length, 2);
+    expect(
+      filterTransactions([
+        tx('7', TxType.expense, 500, ' Food ', 6),
+      ], category: 'Food').length,
+      1,
+    );
     expect(
       filterTransactions(
         sample,
