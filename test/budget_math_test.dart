@@ -68,6 +68,30 @@ void main() {
     expect(food.overBy, 500);
   });
 
+  test('category capital letters do not split totals or hide budget', () {
+    final s = monthlySummary(
+      [
+        tx('1', TxType.expense, 1000, 'food', 1),
+        tx('2', TxType.expense, 2000, 'Food', 2),
+      ],
+      [const CategoryBudget(category: 'FOOD', limit: 2500)],
+      2026,
+      12,
+    );
+    expect(s.byCategory.length, 1);
+    final food = s.byCategory.single;
+    expect(food.total, 3000);
+    expect(food.isOverBudget, isTrue);
+    expect(food.overBy, 500);
+    expect(
+      filterTransactions(
+        [tx('3', TxType.expense, 500, 'food', 3)],
+        category: 'Food',
+      ).length,
+      1,
+    );
+  });
+
   test('other months are not counted', () {
     final withNovember = [
       ...sample,
