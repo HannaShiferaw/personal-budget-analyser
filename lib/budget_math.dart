@@ -116,7 +116,10 @@ List<BudgetTransaction> filterTransactions(
 }) {
   final q = query.trim().toLowerCase();
   return all.where((t) {
-    if (category != null && t.category.trim() != category.trim()) return false;
+    if (category != null &&
+        t.category.trim().toLowerCase() != category.trim().toLowerCase()) {
+      return false;
+    }
     if (type != null && t.type != type) return false;
     if (year != null && month != null && !isInMonth(t.date, year, month)) {
       return false;
@@ -151,16 +154,21 @@ MonthSummary monthlySummary(
   }
 
   final totals = <String, double>{};
+  final displayNames = <String, String>{};
   for (final t in expenses) {
     final category = t.category.trim();
-    totals[category] = (totals[category] ?? 0) + t.amount;
+    final key = category.toLowerCase();
+    displayNames.putIfAbsent(key, () => category);
+    totals[key] = (totals[key] ?? 0) + t.amount;
   }
-  final limits = {for (final b in budgets) b.category.trim(): b.limit};
+  final limits = {
+    for (final b in budgets) b.category.trim().toLowerCase(): b.limit,
+  };
   final byCategory =
       totals.entries
           .map(
             (e) => CategorySpending(
-              category: e.key,
+              category: displayNames[e.key]!,
               total: e.value,
               percentOfSpending: spending > 0 ? e.value / spending * 100 : 0,
               budgetLimit: limits[e.key],
