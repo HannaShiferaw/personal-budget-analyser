@@ -106,6 +106,11 @@ bool isInMonth(DateTime date, int year, int month) =>
 
 int daysInMonth(int year, int month) => DateTime(year, month + 1, 0).day;
 
+/// Lowercase text with every run of spaces collapsed to one space, so
+/// searching "market shop" still finds a note typed as "market  shop".
+String normalizeSearchText(String text) =>
+    text.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+
 List<BudgetTransaction> filterTransactions(
   List<BudgetTransaction> all, {
   String query = '',
@@ -114,7 +119,7 @@ List<BudgetTransaction> filterTransactions(
   int? month,
   TxType? type,
 }) {
-  final q = query.trim().toLowerCase();
+  final q = normalizeSearchText(query);
   return all.where((t) {
     if (category != null &&
         t.category.trim().toLowerCase() != category.trim().toLowerCase()) {
@@ -125,8 +130,8 @@ List<BudgetTransaction> filterTransactions(
       return false;
     }
     if (q.isNotEmpty &&
-        !t.category.toLowerCase().contains(q) &&
-        !t.note.toLowerCase().contains(q)) {
+        !normalizeSearchText(t.category).contains(q) &&
+        !normalizeSearchText(t.note).contains(q)) {
       return false;
     }
     return true;
