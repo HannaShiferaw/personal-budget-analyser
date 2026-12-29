@@ -139,6 +139,13 @@ void main() {
     );
   });
 
+  test('search ignores double spaces in the note and the query', () {
+    final rows = [tx('7', TxType.expense, 500, 'Food', 6, 'market  shop')];
+    expect(filterTransactions(rows, query: 'market shop').length, 1);
+    expect(filterTransactions(rows, query: '  market   shop  ').length, 1);
+    expect(filterTransactions(rows, query: 'pharmacy').length, 0);
+  });
+
   test('validation', () {
     expect(validateTransaction(amount: 0, category: 'Food'), isNotNull);
     expect(validateTransaction(amount: null, category: 'Food'), isNotNull);
