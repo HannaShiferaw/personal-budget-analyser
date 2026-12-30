@@ -122,7 +122,7 @@ List<BudgetTransaction> filterTransactions(
   final q = normalizeSearchText(query);
   return all.where((t) {
     if (category != null &&
-        t.category.trim().toLowerCase() != category.trim().toLowerCase()) {
+        normalizeSearchText(t.category) != normalizeSearchText(category)) {
       return false;
     }
     if (type != null && t.type != type) return false;
@@ -161,13 +161,13 @@ MonthSummary monthlySummary(
   final totals = <String, double>{};
   final displayNames = <String, String>{};
   for (final t in expenses) {
-    final category = t.category.trim();
+    final category = t.category.trim().replaceAll(RegExp(r'\s+'), ' ');
     final key = category.toLowerCase();
     displayNames.putIfAbsent(key, () => category);
     totals[key] = (totals[key] ?? 0) + t.amount;
   }
   final limits = {
-    for (final b in budgets) b.category.trim().toLowerCase(): b.limit,
+    for (final b in budgets) normalizeSearchText(b.category): b.limit,
   };
   final byCategory =
       totals.entries
