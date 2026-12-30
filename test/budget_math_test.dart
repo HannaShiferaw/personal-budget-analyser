@@ -92,6 +92,24 @@ void main() {
     );
   });
 
+  test('double spaces inside a category do not split it', () {
+    final rows = [
+      tx('1', TxType.expense, 1000, 'Eating  out', 1),
+      tx('2', TxType.expense, 2000, 'Eating out', 2),
+    ];
+    final s = monthlySummary(
+      rows,
+      [const CategoryBudget(category: 'Eating out', limit: 2500)],
+      2026,
+      12,
+    );
+    expect(s.byCategory.length, 1);
+    expect(s.byCategory.single.category, 'Eating out');
+    expect(s.byCategory.single.total, 3000);
+    expect(s.byCategory.single.overBy, 500);
+    expect(filterTransactions(rows, category: 'Eating out').length, 2);
+  });
+
   test('other months are not counted', () {
     final withNovember = [
       ...sample,
